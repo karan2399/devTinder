@@ -6,6 +6,7 @@ import { BASE_URL } from "../utils/constant";
 
 const Navbar = () => {
   const user = useSelector((store) => store.user);
+  console.log(user);
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
