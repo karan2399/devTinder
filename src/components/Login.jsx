@@ -1,16 +1,32 @@
 import axios from "axios";
 import React, { useState } from "react";
+import { BASE_URL } from "../utils/constant";
+import { useDispatch } from "react-redux";
+import { addUser } from "../redux/slices/userSlice";
+import { useNavigate } from "react-router";
 
 const Login = () => {
-  const [emailId, setEmailId] = useState("");
-  const [password, setPassword] = useState("");
+  const [emailId, setEmailId] = useState("john@gmail.com");
+  const [password, setPassword] = useState("john@123");
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
 
   const handleLogin = async () => {
     try {
-      const results = await axios.post("/login", {
-        emailId,
-        password,
-      });
+      const results = await axios.post(
+        BASE_URL + "login",
+        {
+          emailId,
+          password,
+        },
+        {
+          withCredentials: true,
+        },
+      );
+      if (results) {
+        dispatch(addUser(results?.data?.data));
+        navigate("/");
+      }
     } catch (err) {
       console.log(err);
     }
@@ -23,16 +39,15 @@ const Login = () => {
           <h2 className="card-title">Login</h2>
           <div>
             <div className="fieldset-legend">Email ID</div>
-            <input type="text" className="input" />
+            <input
+              type="text"
+              className="input"
+              value={emailId}
+              onChange={(e) => {
+                setEmailId(e.target.value);
+              }}
+            />
           </div>
-          <input
-            type="text"
-            className="grow input-bordered w-full"
-            value={emailId}
-            onChange={(e) => {
-              setEmailId(e.target.value);
-            }}
-          />
 
           <div>
             <div className="fieldset-legend">Password</div>
