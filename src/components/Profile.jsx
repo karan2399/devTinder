@@ -1,17 +1,27 @@
-import { useState } from "react";
 import { useSelector } from "react-redux";
 import EditProfile from "./EditProfile";
-import UserCard from "./UserCard";
 
 const Profile = () => {
   const user = useSelector((store) => store.user);
   return (
     user && (
-      <div className="flex justify-center">
-        <div>
-          <EditProfile user={user} />;
+      <main className="min-h-[calc(100vh-4rem)] bg-base-200 px-4 py-10 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-6xl">
+          <header className="mb-8">
+            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">
+              Your account
+            </p>
+            <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
+              Profile settings
+            </h1>
+            <p className="mt-2 max-w-2xl text-base-content/65">
+              Keep your profile up to date so other developers can get to know
+              you.
+            </p>
+          </header>
+          <EditProfile user={user} />
         </div>
-      </div>
+      </main>
     )
   );
 };

@@ -12,6 +12,7 @@ const EditProfile = ({ user }) => {
   const [about, setAbout] = useState(user?.about);
   const [skills, setSkills] = useState(user?.skills);
   const [age, setAge] = useState(user?.age);
+  const [gender, setGender] = useState(user?.gender);
   const [photoUrl, setPhotoUrl] = useState(user?.photoUrl);
   const [showToast, setShowToast] = useState(false);
   const [saveError, setSaveError] = useState("");
@@ -21,7 +22,7 @@ const EditProfile = ({ user }) => {
     try {
       await axios.patch(
         BASE_URL + "profile/edit",
-        { firstName, lastName, about, skills, age, photoUrl },
+        { firstName, lastName, about, skills, age, photoUrl, gender },
         { withCredentials: true },
       );
       dispatch(
@@ -54,59 +55,76 @@ const EditProfile = ({ user }) => {
           </div>
         </div>
       )}
-      <div className="flex justify-center my-12">
+      <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)]">
         {user && (
-          <div>
-            <div className="card bg-base-100 shadow-sm flex justify-center items-center">
-              <div className="card-body">
-                {/* <h2 className="card-title">{}</h2> */}
-                <div>
-                  <div className="fieldset-legend">First Name</div>
+          <section className="card border border-base-content/10 bg-base-100 shadow-xl">
+            <div className="card-body p-5 sm:p-8">
+              <div className="mb-2">
+                <h2 className="card-title text-xl">Edit your details</h2>
+                <p className="mt-1 text-sm text-base-content/60">
+                  Your information helps others find and connect with you.
+                </p>
+              </div>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <label className="form-control">
+                  <span className="label-text mb-2 font-medium">
+                    First name
+                  </span>
                   <input
                     type="text"
-                    className="input"
+                    className="input input-bordered w-full"
                     value={firstName}
                     onChange={(e) => {
                       setFirstName(e.target.value);
                     }}
                   />
-                </div>
-                <div>
-                  <div className="fieldset-legend">Photo Url</div>
+                </label>
+                <label className="form-control">
+                  <span className="label-text mb-2 font-medium">Last name</span>
                   <input
                     type="text"
-                    className="input"
-                    value={photoUrl}
-                    onChange={(e) => {
-                      setPhotoUrl(e.target.value);
-                    }}
-                  />
-                </div>
-                <div>
-                  <div className="fieldset-legend">Last Name</div>
-                  <input
-                    type="text"
-                    className="input"
+                    className="input input-bordered w-full"
                     value={lastName}
                     onChange={(e) => {
                       setLastName(e.target.value);
                     }}
                   />
-                </div>
-
-                <div>
-                  <div className="fieldset-legend">Last Name</div>
+                </label>
+                <label className="form-control sm:col-span-2">
+                  <span className="label-text mb-2 font-medium">Photo URL</span>
                   <input
                     type="text"
-                    className="input"
+                    className="input input-bordered w-full"
+                    value={photoUrl}
+                    onChange={(e) => {
+                      setPhotoUrl(e.target.value);
+                    }}
+                  />
+                </label>
+                <label className="form-control">
+                  <span className="label-text mb-2 font-medium">Age</span>
+                  <input
+                    type="number"
+                    className="input input-bordered w-full"
                     value={age}
                     onChange={(e) => {
                       setAge(e.target.value);
                     }}
                   />
-                </div>
-                <div>
-                  <div className="fieldset-legend">About</div>
+                </label>
+                <label className="form-control">
+                  <span className="label-text mb-2 font-medium">Gender</span>
+                  <input
+                    type="text"
+                    className="input input-bordered w-full"
+                    value={gender}
+                    onChange={(e) => {
+                      setGender(e.target.value);
+                    }}
+                  />
+                </label>
+                <label className="form-control sm:col-span-2">
+                  <span className="label-text mb-2 font-medium">About</span>
                   <textarea
                     rows={4}
                     className="textarea textarea-bordered min-h-32 w-full resize-y"
@@ -114,41 +132,53 @@ const EditProfile = ({ user }) => {
                     onChange={(e) => {
                       setAbout(e.target.value);
                     }}
+                    placeholder="Tell others a little about yourself"
                   />
-                </div>
-
-                <div>
-                  <div className="fieldset-legend">Skills</div>
+                </label>
+                <label className="form-control sm:col-span-2">
+                  <span className="label-text mb-2 font-medium">Skills</span>
                   <input
                     type="text"
-                    className="input"
+                    className="input input-bordered w-full"
                     value={skills}
                     onChange={(e) => {
                       setSkills(e.target.value);
                     }}
+                    placeholder="Add your skills"
                   />
-                </div>
-
-                <div className="card-actions justify-center">
-                  <button className="btn btn-primary" onClick={handleSave}>
-                    Save Profile
-                  </button>
-                </div>
+                  <span className="mt-2 text-xs text-base-content/60">
+                    Separate skills with commas
+                  </span>
+                </label>
+              </div>
+              <div className="card-actions mt-3 justify-end">
+                <button className="btn btn-primary px-6" onClick={handleSave}>
+                  Save profile
+                </button>
               </div>
             </div>
-          </div>
+          </section>
         )}
-        <div>
-          <UserCard
-            user={{
-              firstName,
-              lastName,
-              age,
-              photoUrl,
-              skills,
-              about,
-            }}></UserCard>
-        </div>
+        <section className="card border border-base-content/10 bg-base-100 shadow-xl">
+          <div className="card-body items-center p-5 sm:p-8">
+            <div className="mb-2 w-full text-left">
+              <h2 className="card-title text-xl">Preview</h2>
+              <p className="mt-1 text-sm text-base-content/60">
+                This is how your profile appears to others.
+              </p>
+            </div>
+            <UserCard
+              user={{
+                firstName,
+                lastName,
+                age,
+                photoUrl,
+                skills,
+                about,
+              }}
+            />
+          </div>
+        </section>
       </div>
     </div>
   );

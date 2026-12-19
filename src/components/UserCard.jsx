@@ -1,4 +1,4 @@
-const UserCard = ({ user }) => {
+const UserCard = ({ user, onAction, actionLoading }) => {
   return (
     <div className="w-full max-w-sm">
       {user && (
@@ -22,21 +22,38 @@ const UserCard = ({ user }) => {
               </h2>
             </div>
             <p className="text-sm leading-relaxed text-base-content/70">
+              {user.gender}
+            </p>
+            <p className="text-sm leading-relaxed text-base-content/70">
               {user.about}
             </p>
             <div className="divider my-0" />
-            <div>
-              <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-base-content/50">
-                Skills
-              </p>
-              <div className="flex flex-wrap gap-2">{user.skills}</div>
-            </div>
+            {user.skills.length > 0 && (
+              <div>
+                <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-base-content/50">
+                  Skills
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {user?.skills?.map((skill) => {
+                    return <span key={skill}>{skill} </span>;
+                  })}
+                </div>
+              </div>
+            )}
             <div className="mt-1 flex justify-center gap-3">
-              <button className="btn flex-1 rounded-full btn-outline btn-error">
+              <button
+                className="btn flex-1 rounded-full btn-outline btn-error"
+                type="button"
+                disabled={actionLoading}
+                onClick={() => onAction("ignored")}>
                 Ignore
               </button>
-              <button className="btn flex-1 rounded-full btn-success">
-                Send Request
+              <button
+                className="btn flex-1 rounded-full btn-success"
+                type="button"
+                disabled={actionLoading}
+                onClick={() => onAction("interested")}>
+                Interested
               </button>
             </div>
           </div>

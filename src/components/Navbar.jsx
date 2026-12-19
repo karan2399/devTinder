@@ -6,7 +6,6 @@ import { BASE_URL } from "../utils/constant";
 
 const Navbar = () => {
   const user = useSelector((store) => store.user);
-  console.log(user);
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
@@ -36,7 +35,12 @@ const Navbar = () => {
       </div>
       {user && (
         <div className="flex gap-2 items-center">
-          <p>{user?.firstName}</p>
+          <p>
+            Welcome,{" "}
+            <span className="text-green-600 underline">
+              <Link to="/profile">{user?.firstName}</Link>{" "}
+            </span>
+          </p>
 
           <div className="dropdown dropdown-end mx-5">
             <div
@@ -57,7 +61,10 @@ const Navbar = () => {
                 </Link>
               </li>
               <li>
-                <a>Settings</a>
+                <Link to="/connections">Connections</Link>
+              </li>
+              <li>
+                <Link to="/requests">Requests</Link>
               </li>
               <li>
                 <a onClick={handleLogout}>Logout</a>
