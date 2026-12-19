@@ -73,7 +73,7 @@ const Feed = () => {
           </div>
         )}
 
-        <main className="flex min-h-[calc(50vh-8rem)] items-center justify-center bg-base-200 px-4 py-10 sm:px-6">
+        <main className="flex min-h-[calc(100dvh-8rem)] items-center justify-center bg-base-200 px-4 py-8 sm:px-6 sm:py-10">
           <section className="w-full max-w-2xl">
             <div className="mb-8 text-center sm:mb-10">
               <p className="mb-2 text-sm font-semibold uppercase tracking-[0.2em] text-primary">

@@ -59,7 +59,7 @@ const Requests = () => {
   };
 
   return (
-    <main className="min-h-[calc(100vh-4rem)] bg-base-200 px-4 py-10 sm:px-6 lg:px-8">
+    <main className="min-h-[calc(100dvh-8rem)] bg-base-200 px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
       <section className="mx-auto max-w-6xl">
         <header className="mb-8">
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">

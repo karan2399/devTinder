@@ -1,11 +1,9 @@
-import React from "react";
-
 const Footer = () => {
   return (
-    <footer className="w-full text-center  fixed bottom-0 text-sm bg-accent-content">
-      Made By{" "}
+    <footer className="mt-auto border-t border-base-content/10 bg-secondary px-4 py-4 text-center text-sm text-secondary-content">
+      <span className="text-secondary-content/70">Made by </span>
       <a
-        className="font-semibold text-white/85 transition-colors hover:text-white hover:underline"
+        className="font-semibold text-accent transition-colors hover:underline"
         href="https://github.com/karan2399"
         target="_blank"
         rel="noreferrer"

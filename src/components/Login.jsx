@@ -1,5 +1,5 @@
 import axios from "axios";
-import React, { useState } from "react";
+import { useState } from "react";
 import { BASE_URL } from "../utils/constant";
 import { useDispatch } from "react-redux";
 import { addUser } from "../redux/slices/userSlice";
@@ -34,46 +34,61 @@ const Login = () => {
     }
   };
 
-  return (
-    <div className="flex justify-center my-10">
-      <div className="card bg-base-300 w-96 shadow-sm">
-        <div className="card-body ">
-          <h2 className="card-title">Login</h2>
-          <div>
-            <div className="fieldset-legend">Email ID</div>
-            <input
-              type="text"
-              className="input"
-              value={emailId}
-              onChange={(e) => {
-                setEmailId(e.target.value);
-              }}
-            />
-          </div>
+  const handleRegister = () => {
+    navigate("/register");
+  };
 
-          <div>
-            <div className="fieldset-legend">Password</div>
+  return (
+    <main className="flex min-h-[calc(100dvh-8rem)] items-center justify-center bg-gradient-to-br from-primary/10 via-base-200 to-accent/10 px-4 py-10 sm:px-6">
+      <div className="card w-full max-w-md border border-base-content/10 bg-base-100 shadow-xl">
+        <div className="card-body p-6 sm:p-8">
+          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">
+            Welcome back
+          </p>
+          <h1 className="card-title text-3xl">Login to DevTinder</h1>
+          <p className="text-sm text-base-content/65">
+            Sign in to continue meeting developers.
+          </p>
+          <label className="form-control mt-3">
+            <span className="label-text mb-2 font-medium">Email address</span>
+            <input
+              type="email"
+              className="input input-bordered w-full"
+              value={emailId}
+              onChange={(e) => setEmailId(e.target.value)}
+            />
+          </label>
+          <label className="form-control">
+            <span className="label-text mb-2 font-medium">Password</span>
             <input
               type="password"
-              className="input"
+              className="input input-bordered w-full"
               value={password}
-              onChange={(e) => {
-                setPassword(e.target.value);
-              }}
+              onChange={(e) => setPassword(e.target.value)}
             />
-          </div>
-          <div>
-            <p className="text-red-600">{error}</p>
-          </div>
+          </label>
 
-          <div className="card-actions justify-center">
-            <button className="btn btn-primary" onClick={handleLogin}>
+          {error && (
+            <div className="alert alert-error mt-2" role="alert">
+              <span>{error}</span>
+            </div>
+          )}
+
+          <div className="card-actions mt-3 flex-col sm:flex-row">
+            <button
+              className="btn btn-primary w-full sm:flex-1"
+              onClick={handleLogin}>
               Login
+            </button>
+            <button
+              className="btn btn-outline btn-secondary w-full sm:flex-1"
+              onClick={handleRegister}>
+              Register
             </button>
           </div>
         </div>
       </div>
-    </div>
+    </main>
   );
 };
 

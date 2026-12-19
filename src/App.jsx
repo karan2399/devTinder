@@ -7,6 +7,9 @@ import appStore from "./redux/store/appStore";
 import Feed from "./components/Feed";
 import ConnectionsList from "./components/ConnectionsList";
 import Requests from "./components/Requests";
+import Register from "./components/Register";
+import Home from "./components/Home";
+import NotFound from "./components/NotFound";
 
 function App() {
   return (
@@ -16,10 +19,13 @@ function App() {
           <Routes>
             <Route path="/" element={<Body />}>
               <Route path="/" element={<Feed />} />
+              <Route path="/home" element={<Home />} />
               <Route path="/login" element={<Login />} />
+              <Route path="/register" element={<Register />} />
               <Route path="/connections" element={<ConnectionsList />} />
               <Route path="/requests" element={<Requests />} />
               <Route path="/profile" element={<Profile />} />
+              <Route path="*" element={<NotFound />} />
             </Route>
           </Routes>
         </BrowserRouter>

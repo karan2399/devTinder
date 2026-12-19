@@ -27,33 +27,42 @@ const Navbar = () => {
     }
   };
   return (
-    <div className="navbar bg-base-200 shadow-sm ">
+    <header className="navbar sticky top-0 z-40 border-b border-base-300 bg-base-100/95 px-4 shadow-sm backdrop-blur sm:px-6 lg:px-8">
       <div className="flex-1">
-        <Link to="/" className="justify-between">
-          DevTinder
+        <Link
+          to={user ? "/" : "/home"}
+          className="text-xl font-extrabold tracking-tight sm:text-2xl">
+          <span className="text-primary">Dev</span>
+          <span className="text-secondary">Tinder</span>
         </Link>
       </div>
       {user && (
-        <div className="flex gap-2 items-center">
-          <p>
+        <div className="flex min-w-0 items-center gap-1 sm:gap-3">
+          <p className="hidden max-w-40 truncate text-sm sm:block">
             Welcome,{" "}
-            <span className="text-green-600 underline">
-              <Link to="/profile">{user?.firstName}</Link>{" "}
-            </span>
+            <Link
+              to="/profile"
+              className="font-semibold text-primary hover:underline">
+              {user?.firstName}
+            </Link>
           </p>
 
-          <div className="dropdown dropdown-end mx-5">
+          <div className="dropdown dropdown-end ml-1 sm:ml-2">
             <div
               tabIndex={0}
               role="button"
+              aria-label="Open account menu"
               className="btn btn-ghost btn-circle avatar">
-              <div className="w-10 rounded-full">
-                <img alt={user.name} src={user.photoUrl} />
+              <div className="w-10 rounded-full bg-primary/10">
+                <img
+                  alt={`${user.firstName || "User"} profile`}
+                  src={user.photoUrl}
+                />
               </div>
             </div>
             <ul
               tabIndex={-1}
-              className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow">
+              className="menu menu-sm dropdown-content z-50 mt-3 w-52 rounded-box border border-base-300 bg-base-100 p-2 shadow-xl">
               <li>
                 <Link to="/profile" className="justify-between">
                   Profile
@@ -73,7 +82,17 @@ const Navbar = () => {
           </div>
         </div>
       )}
-    </div>
+      {!user && (
+        <div className="flex items-center gap-2">
+          <Link to="/login" className="btn btn-ghost btn-sm sm:btn-md">
+            Login
+          </Link>
+          <Link to="/register" className="btn btn-primary btn-sm sm:btn-md">
+            Register
+          </Link>
+        </div>
+      )}
+    </header>
   );
 };
 
