@@ -7,7 +7,15 @@ import axios from "axios";
 import { BASE_URL } from "../utils/constant";
 import { addUser } from "../redux/slices/userSlice";
 
-const PUBLIC_PATHS = ["/home", "/login", "/register"];
+const PUBLIC_PATHS = [
+  "/home",
+  "/login",
+  "/register",
+  "/success",
+  "/failure",
+  "/premium/success",
+  "/premium/failure",
+];
 
 const Body = () => {
   const user = useSelector((store) => store.user);

@@ -10,6 +10,9 @@ import Requests from "./components/Requests";
 import Register from "./components/Register";
 import Home from "./components/Home";
 import NotFound from "./components/NotFound";
+import Premium from "./components/Premium";
+import PaymentSuccess from "./components/PaymentSuccess";
+import PaymentFailure from "./components/PaymentFailure";
 
 function App() {
   return (
@@ -25,6 +28,11 @@ function App() {
               <Route path="/connections" element={<ConnectionsList />} />
               <Route path="/requests" element={<Requests />} />
               <Route path="/profile" element={<Profile />} />
+              <Route path="/premium" element={<Premium />} />
+              <Route path="/success" element={<PaymentSuccess />} />
+              <Route path="/failure" element={<PaymentFailure />} />
+              <Route path="/premium/success" element={<PaymentSuccess />} />
+              <Route path="/premium/failure" element={<PaymentFailure />} />
               <Route path="*" element={<NotFound />} />
             </Route>
           </Routes>
